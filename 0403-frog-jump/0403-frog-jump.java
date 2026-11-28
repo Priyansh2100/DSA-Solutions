@@ -50,7 +50,7 @@ class Solution {
             map.put(stones[i], i);
         }
 
-        dp = new int[n][n + 1];
+        dp = new int[n][n];
 
         for (int[] row : dp) {
             Arrays.fill(row, -1);
