@@ -12,7 +12,7 @@ class Solution {
 
         if(dp[n]!=-1)  return dp[n];
 
-        dp[n] = maxclimb(n-1) + maxclimb(n-2);;
+        dp[n] = maxclimb(n-1) + maxclimb(n-2);
 
         return maxclimb(n-1) + maxclimb(n-2);
     }
@@ -25,3 +25,20 @@ class Solution {
         return maxclimb(n);
     }
 }
+
+// maxclimb(2)
+// │
+// ├── maxclimb(1)
+// │   │
+// │   ├── maxclimb(0)
+// │   │       └── return 1
+// │   │
+// │   └── maxclimb(-1)
+// │           └── return 0
+// │
+// │   maxclimb(1) = 1 + 0 = 1
+// │
+// └── maxclimb(0)
+//         └── return 1
+
+// maxclimb(2) = 1 + 1 = 2
