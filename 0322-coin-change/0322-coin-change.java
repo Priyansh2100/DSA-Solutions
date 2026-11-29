@@ -7,7 +7,7 @@ class Solution {
         if(i == coins.length){
             if(amount == 0) return 0;
 
-            else return Integer.MAX_VALUE;
+            else return Integer.MAX_VALUE;  //NOT A VALID COMBINATIONS
         }
 
         if(dp[i][amount] != -1) {
@@ -38,3 +38,80 @@ class Solution {
         
     }
 }
+
+// coinCount(0, 11)
+// │
+// ├── SKIP coin 1
+// │   │
+// │   └── coinCount(1, 11)            ← coin 2
+// │       │
+// │       ├── SKIP coin 2
+// │       │   │
+// │       │   └── coinCount(2, 11)    ← coin 5
+// │       │       │
+// │       │       ├── SKIP coin 5
+// │       │       │       └── coinCount(3, 11)
+// │       │       │               └── INVALID → MAX_VALUE
+// │       │       │
+// │       │       └── TAKE coin 5
+// │       │               └── coinCount(2, 6)
+// │       │                       │
+// │       │                       ├── SKIP coin 5
+// │       │                       │       └── coinCount(3, 6)
+// │       │                       │               └── INVALID → MAX_VALUE
+// │       │                       │
+// │       │                       └── TAKE coin 5
+// │       │                               └── coinCount(2, 1)
+// │       │                                       ├── SKIP coin 5
+// │       │                                       │       └── coinCount(3,1)
+// │       │                                       │               └── INVALID
+// │       │                                       │
+// │       │                                       └── TAKE ❌
+// │       │                                               1 - 5 < 0
+// │       │                                               └── return skip
+// │       │
+// │       └── TAKE coin 2
+// │           │
+// │           └── coinCount(1, 9)
+// │                   │
+// │                   ├── SKIP coin 2
+// │                   │       └── coinCount(2, 9)
+// │                   │               └── Try coin 5
+// │                   │
+// │                   └── TAKE coin 2
+// │                           └── coinCount(1, 7)
+// │                                   └── Continue taking coin 2
+// │
+// └── TAKE coin 1
+//     │
+//     └── 1 + coinCount(0, 10)
+//             │
+//             ├── SKIP coin 1
+//             │   │
+//             │   └── coinCount(1, 10)
+//             │       │
+//             │       ├── SKIP coin 2
+//             │       │   │
+//             │       │   └── coinCount(2, 10)
+//             │       │       │
+//             │       │       ├── SKIP coin 5
+//             │       │       │       └── coinCount(3,10)
+//             │       │       │               └── INVALID
+//             │       │       │
+//             │       │       └── TAKE coin 5
+//             │       │               └── coinCount(2,5)
+//             │       │                       │
+//             │       │                       ├── SKIP coin 5
+//             │       │                       │       └── INVALID
+//             │       │                       │
+//             │       │                       └── TAKE coin 5
+//             │       │                               └── coinCount(2,0)
+//             │       │                                       └── return 0
+//             │       │
+//             │       └── TAKE coin 2
+//             │               └── coinCount(1,8)
+//             │                       └── Continue
+//             │
+//             └── TAKE coin 1
+//                     └── 1 + coinCount(0,9)
+//                             └── Continue
