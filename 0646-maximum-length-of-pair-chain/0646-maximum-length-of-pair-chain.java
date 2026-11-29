@@ -1,19 +1,44 @@
 class Solution {
-    public int findLongestChain(int[][] pairs) {
-        
-        Arrays.sort(pairs, (a,b)->a[1]-b[1]);
 
-        int end = Integer.MIN_VALUE;
-        int count=0;
+    int[][] dp;
 
-        //After sorting 
-        for(int []pair : pairs){
+    public int solve(int i, int prev, int[][] pairs) {
 
-            if(pair[0]>end){
-                count++;
-                end = pair[1];
-            }
+        if(i == pairs.length) {
+            return 0;
         }
-        return count;
+
+        // prev + 1 because prev can be -1
+        if(dp[i][prev + 1] != -1) {
+            return dp[i][prev + 1];
+        }
+
+        // SKIP current pair
+        int skip = solve(i + 1, prev, pairs);
+
+        int take = 0;
+
+        // TAKE current pair, only if compatible with previous pair
+        if(prev == -1 || pairs[prev][1] < pairs[i][0]) {
+
+            take = 1 + solve(i + 1, i, pairs);
+        }
+
+        return dp[i][prev + 1] = Math.max(skip, take);
+    }
+
+    public int findLongestChain(int[][] pairs) {
+
+        Arrays.sort(pairs, (a, b) -> Integer.compare(a[0], b[0]));
+
+        int n = pairs.length;
+
+        dp = new int[n][n + 1];
+
+        for(int[] row : dp) {
+            Arrays.fill(row, -1);
+        }
+
+        return solve(0, -1, pairs);
     }
 }
