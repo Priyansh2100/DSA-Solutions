@@ -17,7 +17,7 @@ class Solution {
         // Find sum and smallest absolute value
         for (int num : nums) {
             sum += num;
-            min = Math.min(min, Math.abs(num));
+            min = Math.min(min, num);
         }
 
         // If one flip is still left
