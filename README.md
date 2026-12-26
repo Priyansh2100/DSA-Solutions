@@ -509,6 +509,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0231-power-of-two](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0231-power-of-two) |
 | [0268-missing-number](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0268-missing-number) |
 | [0279-perfect-squares](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0279-perfect-squares) |
+| [0319-bulb-switcher](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0319-bulb-switcher) |
 | [0371-sum-of-two-integers](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0371-sum-of-two-integers) |
 | [0762-prime-number-of-set-bits-in-binary-representation](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0762-prime-number-of-set-bits-in-binary-representation) |
 | [0899-orderly-queue](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0899-orderly-queue) |
@@ -1024,4 +1025,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0300-longest-increasing-subsequence](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0300-longest-increasing-subsequence) |
 | [0646-maximum-length-of-pair-chain](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0646-maximum-length-of-pair-chain) |
+## Brainteaser
+|  |
+| ------- |
+| [0319-bulb-switcher](https://github.com/Priyansh2100/DSA-Solutions/tree/master/0319-bulb-switcher) |
 <!---LeetCode Topics End-->
