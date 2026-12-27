@@ -38,3 +38,11 @@ class Solution {
          return (x == 0 && y == 0) || dir != 0;
     }
 }
+
+
+// Assume directions:
+// dir	Direction
+// 0	North
+// 1	East
+// 2	South
+// 3	West
