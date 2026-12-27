@@ -1,21 +1,20 @@
 class Solution {
     public boolean isHappy(int n) {
-        Set<Integer> seen = new HashSet<>();
+        HashSet<Integer> set = new HashSet();
 
-        while (n != 1 && !seen.contains(n)) {
-            seen.add(n);
-            n = sumOfSquares(n);
+        while(n!=1 && !set.contains(n)){
+            set.add(n);
+            n= sumOfSquare(n);
         }
-
-        return n == 1;
+        return n ==1;
     }
 
-    private int sumOfSquares(int n) {
-        int sum = 0;
-        while (n > 0) {
-            int digit = n % 10;
-            sum += digit * digit;
-            n /= 10;
+    public int sumOfSquare(int n){
+        int sum =0;
+        while(n>0){
+           int digit = n % 10;
+           sum += digit*digit;
+           n=n/10;
         }
         return sum;
     }
